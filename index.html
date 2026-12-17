@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d20">
+  <meta name="description" content="EDIT LOBBY — cinematic editing, shaped frame by frame.">
+  <title>EDIT LOBBY — Cinema in the Making</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080d20'/%3E%3Ctext x='16' y='21' font-family='serif' font-size='14' fill='%23f4f1ea' text-anchor='middle'%3EEL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="world" id="world" aria-label="An immersive cinematic world">
+    <canvas id="worldCanvas" aria-label="Three-dimensional EDIT LOBBY environment"></canvas>
+    <div class="world-wash" aria-hidden="true"></div><div class="world-grain" aria-hidden="true"></div>
+  </div>
+  <div class="loading" id="loading" aria-live="polite"><span class="loading__mark">EL</span><span class="loading__label">TUNING THE PROJECTOR</span><span class="loading__line"><i id="loadingLine"></i></span></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#opening" aria-label="EDIT LOBBY home">EDIT <i>LOBBY</i></a>
+    <span class="topbar__craft">INDEPENDENT FILM EDITOR <b>·</b> STORY / RHYTHM / LIGHT</span>
+    <button class="topbar__reel" id="reelTrigger" type="button">PLAY THE REEL <span>↗</span></button>
+  </header>
+
+  <nav class="scene-nav" aria-label="Journey chapters">
+    <a href="#opening" aria-current="step"><i>01</i><span>THE SCREENING ROOM</span></a>
+    <a href="#manifesto"><i>02</i><span>A POINT OF VIEW</span></a>
+    <a href="#projects"><i>03</i><span>THE EXHIBITION</span></a>
+    <a href="#case-one"><i>04</i><span>STUDY 01</span></a>
+    <a href="#timeline"><i>05</i><span>THE EDIT SUITE</span></a>
+    <a href="#grade"><i>06</i><span>THE COLOR LAB</span></a>
+    <a href="#sound"><i>07</i><span>THE SOUND STAGE</span></a>
+    <a href="#services"><i>08</i><span>THE WORK</span></a>
+    <a href="#about"><i>09</i><span>THE EDITOR</span></a>
+    <a href="#contact"><i>10</i><span>THE NEXT FRAME</span></a>
+  </nav>
+
+  <main class="journey" id="journey">
+    <section class="chapter hero" id="opening" data-chapter="0">
+      <div class="hero__copy chapter__copy">
+        <p class="eyebrow"><span class="live-dot"></span> A CINEMATIC EDITING PRACTICE</p>
+        <h1>EDIT<br><em>LOBBY</em></h1>
+        <p class="hero__lede">A place for stories to find their shape.<br>Independent film editing by <strong>Yash.</strong></p>
+        <a class="text-link" href="#projects">ENTER THE EXHIBITION <span>↓</span></a>
+      </div>
+      <div class="hero__index"><span>01—10</span><span>SCROLL TO MOVE THROUGH THE WORLDS</span></div>
+      <div class="hero__seal"><span>24</span><small>FRAMES<br>PER SECOND</small></div>
+      <div class="hero__screen-label">SCREEN 01 <i>·</i> THE OPENING IMAGE</div>
+    </section>
+
+    <section class="chapter manifesto" id="manifesto" data-chapter="1">
+      <div class="section-mark">02 <i>—</i> THE INTENTION</div>
+      <div class="manifesto__copy">
+        <p class="eyebrow">A POINT OF VIEW, FRAME BY FRAME</p>
+        <h2>Make the<br>feeling <em>stay.</em></h2>
+        <p class="body-copy">A cut can open a world, hold a breath, or let a single look say everything. The edit is where images become memory.</p>
+        <a class="text-link" href="#timeline">STEP INTO THE EDIT SUITE <span>↘</span></a>
+      </div>
+      <div class="manifesto__caption"><span>IMAGE / TIME / MEANING</span><span>THE SPACE BETWEEN FRAMES</span></div>
+    </section>
+
+    <section class="chapter projects" id="projects" data-chapter="2">
+      <div class="section-head">
+        <div><p class="eyebrow">03 / THE EXHIBITION</p><h2>Stories on<br>a <em>larger screen.</em></h2></div>
+        <p class="section-head__note">Concept studies use illustrative demo imagery and footage. They are not commissioned EDIT LOBBY client projects.</p>
+      </div>
+      <button class="feature-film" type="button" data-open-reel aria-label="Open concept film preview">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=88" alt="Mountain lake reflecting a distant alpine range" loading="lazy">
+        <span class="feature-film__veil"></span><span class="feature-film__play">▶</span>
+        <span class="feature-film__tag">CONCEPT FILM 01 <i>·</i> DEMO FOOTAGE</span>
+        <span class="feature-film__title">THE QUIET<br>BETWEEN</span>
+        <span class="feature-film__meta">LANDSCAPE STUDY <b>16:9</b></span>
+      </button>
+      <div class="project-pair">
+        <button class="project-tile" type="button" data-project="1">
+          <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1600&q=85" alt="Deep blue ocean wave with soft reflected light" loading="lazy">
+          <span>CONCEPT STUDY 02 <i>↗</i></span><strong>BLUE HOUR</strong><small>NATURE / ATMOSPHERE / 16:9</small>
+        </button>
+        <button class="project-tile" type="button" data-project="2">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85" alt="A broad landscape under warm evening light" loading="lazy">
+          <span>CONCEPT STUDY 03 <i>↗</i></span><strong>AFTER THE LIGHT</strong><small>TRAVEL / EDITORIAL / 16:9</small>
+        </button>
+      </div>
+      <div class="section-foot"><span>03 / 10</span><span>SELECT A FRAME TO EXPLORE</span></div>
+    </section>
+
+    <section class="chapter case-study" id="case-one" data-chapter="3">
+      <div class="case-study__copy">
+        <p class="eyebrow">04 / AN EDITING STUDY</p><span class="case-study__number">01</span>
+        <h2>The quiet<br><em>between.</em></h2>
+        <p class="body-copy">A concept treatment in restraint: open compositions, patient cuts, and a cooler palette that gives the landscape room to speak.</p>
+        <div class="case-facts"><span>FORMAT <b>CONCEPT FILM</b></span><span>EDIT <b>RHYTHM / COLOR</b></span><span>STATUS <b>ILLUSTRATIVE STUDY</b></span></div>
+        <button class="text-link button-link" type="button" data-open-reel>VIEW FILM PREVIEW <span>▶</span></button>
+      </div>
+      <div class="case-study__image"><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=88" alt="Still image for the illustrative mountain landscape concept study" loading="lazy"><span>FRAME 014 <i>·</i> TEMPORAL STUDY</span></div>
+    </section>
+
+    <section class="chapter timeline-chapter" id="timeline" data-chapter="4">
+      <div class="timeline-copy"><p class="eyebrow">05 / INSIDE THE EDIT SUITE</p><h2>Feel the<br><em>rhythm.</em></h2><p class="body-copy">Move the playhead through an illustrative edit. Story, picture, and sound find their timing together.</p>
+        <label class="playhead-control" for="timelineRange"><span>PLAYHEAD</span><output id="timelineTime">00:00:08:12</output></label>
+        <input id="timelineRange" class="timeline-range" type="range" min="0" max="100" value="42" aria-label="Move through the concept edit timeline">
+        <button class="timeline-play" id="timelinePlay" type="button" aria-label="Play timeline">▶</button>
+      </div>
+      <div class="edit-timeline" id="editTimeline" aria-label="Illustrative multitrack editing timeline">
+        <div class="timeline-ruler"><span>00:00</span><span>00:08</span><span>00:16</span><span>00:24</span><span>00:32</span><span>00:40</span></div>
+        <div class="timeline-track track-picture"><b>V1</b><div class="clip clip--one"><span>WIDE / STILL WATER</span></div><div class="clip clip--two"><span>HORIZON / HOLD</span></div><div class="clip clip--three"><span>THE ARRIVAL</span></div></div>
+        <div class="timeline-track track-broll"><b>V2</b><div class="clip clip--four"><span>LIGHT THROUGH MIST</span></div><div class="clip clip--five"><span>DETAIL / REFLECTION</span></div></div>
+        <div class="timeline-track track-sound"><b>A1</b><div class="waveform" aria-label="Illustrative audio waveform"></div><div class="waveform waveform--second"></div></div>
+        <div class="timeline-playhead" id="timelinePlayhead"><i></i></div>
+      </div>
+      <span class="timeline-disclaimer">ILLUSTRATIVE EDITING INTERFACE · NOT A SCREENSHOT OF EDIT LOBBY SOFTWARE</span>
+    </section>
+
+    <section class="chapter grade-lab" id="grade" data-chapter="5">
+      <div class="grade-copy"><p class="eyebrow">06 / THE COLOR LAB</p><h2>One image.<br><em>Two worlds.</em></h2><p class="body-copy">Drag the split to compare a neutral image with a considered, cooler finish. A color study, not a client grade.</p><span class="grade-key"><i></i> DRAG TO REVEAL THE GRADE</span></div>
+      <div class="grade-comparison" id="gradeComparison" style="--grade-split:50%">
+        <img class="grade-comparison__base" src="https://images.unsplash.com/photo-1472748481096-d16949655b0a?auto=format&fit=crop&w=2200&q=88" alt="Unfinished neutral sunset ocean image" loading="lazy">
+        <div class="grade-comparison__finished"><img src="https://images.unsplash.com/photo-1472748481096-d16949655b0a?auto=format&fit=crop&w=2200&q=88" alt="The same sunset image with a cool sapphire and amethyst color treatment" loading="lazy"></div>
+        <span class="grade-label grade-label--before">NEUTRAL</span><span class="grade-label grade-label--after">COLOR STUDY</span><i class="grade-divider"></i>
+        <input id="gradeRange" type="range" min="0" max="100" value="50" aria-label="Compare neutral image with color treated image">
+      </div>
+      <div class="grade-spectrum"><span>SHADOW / SAPPHIRE</span><i></i><span>HIGHLIGHT / CHAMPAGNE</span></div>
+    </section>
+
+    <section class="chapter sound-stage" id="sound" data-chapter="6">
+      <div class="sound-copy"><p class="eyebrow">07 / THE SOUND STAGE</p><h2>Let the silence<br><em>sing.</em></h2><p class="body-copy">A cinematic sequence is built in sound as much as image. Let the motion in this room follow your hand.</p><label for="soundRange">MOTION <output id="soundValue">42%</output></label><input id="soundRange" type="range" min="0" max="100" value="42" aria-label="Shape the sound stage motion study"></div>
+      <div class="sound-notation" aria-hidden="true"><span>WAVE / 01</span><span>RESONANCE</span><span>SPACE / TIME</span></div>
+    </section>
+
+    <section class="chapter services-chapter" id="services" data-chapter="7">
+      <div class="section-mark">08 <i>—</i> THE WORK</div><div class="services-heading"><p class="eyebrow">FROM FIRST ASSEMBLY TO FINAL FRAME</p><h2>Built around<br>the <em>story.</em></h2></div>
+      <div class="service-list"><article><span>01</span><h3>Story editing</h3><p>Finding the emotional spine and shaping a clear point of view.</p><i>↗</i></article><article><span>02</span><h3>Campaign films</h3><p>Creating an edit that carries a visual idea across formats.</p><i>↗</i></article><article><span>03</span><h3>Music-led work</h3><p>Building pace, energy, and release around sound.</p><i>↗</i></article><article><span>04</span><h3>Finishing</h3><p>Working with sound and color to bring the final piece together.</p><i>↗</i></article></div>
+    </section>
+
+    <section class="chapter about-chapter" id="about" data-chapter="8">
+      <div class="about-monogram">EL<span> / 24</span></div><div class="about-copy"><p class="eyebrow">09 / THE EDITOR</p><h2>Good work<br>starts with<br><em>listening.</em></h2><p class="body-copy">EDIT LOBBY is an independent editing practice by Yash. A story-first approach to shaping images, sound, and time into films that feel intentional.</p><span class="about-note">INDEPENDENT VIDEO EDITOR <i>·</i> AVAILABLE FOR COLLABORATION</span></div>
+    </section>
+
+    <section class="chapter contact-chapter" id="contact" data-chapter="9">
+      <div class="contact-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="contact-copy"><p class="eyebrow">10 / THE NEXT FRAME</p><h2>What are we<br><em>making?</em></h2><p class="body-copy">Bring the idea, the footage, or the first rough cut. Let’s find the film inside it.</p><a class="contact-button" href="mailto:yash@gmail.com?subject=EDIT%20LOBBY%20project%20inquiry">START A CONVERSATION <span>↗</span></a><small>YASH@GMAIL.COM</small></div>
+      <footer class="closing-meta"><span>EDIT LOBBY · INDEPENDENT FILM EDITOR</span><a href="#opening">BACK TO THE FIRST FRAME ↑</a></footer>
+    </section>
+  </main>
+
+  <div class="world-hud" aria-hidden="true"><span id="sceneReadout">WORLD 01 — THE SCREENING ROOM</span><span><i></i> CAMERA IN MOTION</span></div>
+  <div class="scroll-cue" aria-hidden="true"><span>SCROLL TO TRAVEL</span><i></i></div>
+  <div class="fallback" id="fallback" hidden>WebGL is unavailable. Explore the EDIT LOBBY chapters and projects below.</div>
+
+  <dialog class="film-dialog" id="filmDialog" aria-label="EDIT LOBBY concept film preview">
+    <button class="film-dialog__close" type="button" aria-label="Close preview">×</button><div class="film-dialog__heading"><span>EDIT LOBBY / CONCEPT REEL</span><span>DEMO FOOTAGE · NOT CLIENT WORK</span></div>
+    <video id="showreel" controls playsinline preload="none" poster="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85"><source src="https://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4">Your browser does not support video playback.</video>
+    <p>Illustrative sample footage for exploring editorial rhythm. This is not a film edited by EDIT LOBBY.</p>
+  </dialog>
+  <dialog class="project-dialog" id="projectDialog" aria-label="Concept study details"><button class="film-dialog__close" type="button" aria-label="Close project details">×</button><img id="projectDetailImage" alt=""><div><span>ILLUSTRATIVE CONCEPT STUDY</span><h2 id="projectDetailTitle"></h2><p id="projectDetailDescription"></p><small>DEMO VISUALS · NOT A COMMISSIONED PROJECT</small></div></dialog>
+  <div class="cursor-label" id="cursorLabel" aria-hidden="true">EXPLORE</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

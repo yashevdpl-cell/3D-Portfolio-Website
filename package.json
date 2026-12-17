@@ -1,0 +1,20 @@
+{
+  "name": "divy-portfolio",
+  "version": "2.0.0",
+  "description": "DIVY — Cinematic 3D Video Editor Portfolio",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "lenis": "^1.1.14",
+    "three": "^0.172.0"
+  }
+}
