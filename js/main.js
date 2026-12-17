@@ -59,7 +59,27 @@ let reelImageScreen;
 let soundWaveMeshes = [];
 let soundEnergy = .42;
 const soundEngine = new CinematicSoundEngine();
-const environmentColors = ['#080d20', '#11112a', '#0d1530', '#101b36', '#101328', '#17112f', '#0c1832', '#0b1028', '#12112a', '#091126'].map(color => new THREE.Color(color));
+const THEMES = {
+  midnight: {
+    label: 'MIDNIGHT',
+    colors: ['#080d20', '#11112a', '#0d1530', '#101b36', '#101328', '#17112f', '#0c1832', '#0b1028', '#12112a', '#091126'],
+  },
+  noir: {
+    label: 'NOIR',
+    colors: ['#0b0a09', '#15120f', '#1a140e', '#18130f', '#14110e', '#1f160f', '#17120c', '#120f0c', '#18130e', '#0c0a09'],
+  },
+  emerald: {
+    label: 'EMERALD',
+    colors: ['#061311', '#0a1d19', '#08211d', '#0b2621', '#091c19', '#0e2923', '#07231e', '#091a17', '#0b201c', '#061412'],
+  },
+  crimson: {
+    label: 'CRIMSON',
+    colors: ['#14070c', '#1f0b13', '#260e18', '#2b101b', '#1d0a12', '#30111e', '#240c16', '#1b0910', '#250d17', '#15070c'],
+  },
+};
+const themeKeys = Object.keys(THEMES);
+let activeTheme = 'midnight';
+const environmentColors = THEMES.midnight.colors.map(color => new THREE.Color(color));
 const projectionImages = [
   'https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85',
   'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85',
@@ -1355,6 +1375,31 @@ function finishLoading() {
   setTimeout(() => loading?.classList.add('is-done'), reducedMotion ? 0 : 220);
 }
 
+function applyTheme(key) {
+  const next = THEMES[key] ? key : 'midnight';
+  activeTheme = next;
+  if (next === 'midnight') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', next);
+  THEMES[next].colors.forEach((hex, i) => {
+    if (environmentColors[i]) environmentColors[i].set(hex);
+  });
+  const label = document.querySelector('#themeToggle span');
+  if (label) label.textContent = THEMES[next].label;
+  try { localStorage.setItem('edit-lobby-theme', next); } catch {}
+}
+
+function setupThemeToggle() {
+  let saved = 'midnight';
+  try { saved = localStorage.getItem('edit-lobby-theme') || 'midnight'; } catch {}
+  applyTheme(saved);
+  document.querySelector('#themeToggle')?.addEventListener('click', () => {
+    soundEngine.playUiClick();
+    const idx = themeKeys.indexOf(activeTheme);
+    applyTheme(themeKeys[(idx + 1) % themeKeys.length]);
+  });
+}
+
+setupThemeToggle();
 setupLoading();
 setupNavigation();
 setupReel();
